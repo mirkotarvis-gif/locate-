@@ -141,7 +141,7 @@ public class LocatePlus implements ModInitializer {
     // ------------------------------------------------------------------ commands
 
     private static int locatePlayer(ServerCommandSource src, ServerPlayerEntity target) {
-        ServerWorld world = target.getServerWorld();
+        ServerWorld world = (ServerWorld) target.getEntityWorld();
         BlockPos pos = BlockPos.ofFloored(target.getX(), target.getY(), target.getZ());
         RegistryEntry<Biome> biome = world.getBiome(pos);
 
@@ -162,7 +162,7 @@ public class LocatePlus implements ModInitializer {
         List<ServerPlayerEntity> players = src.getServer().getPlayerManager().getPlayerList();
         MutableText msg = header("Online players (" + players.size() + ")");
         for (ServerPlayerEntity p : players) {
-            ServerWorld world = p.getServerWorld();
+            ServerWorld world = (ServerWorld) p.getEntityWorld();
             BlockPos pos = BlockPos.ofFloored(p.getX(), p.getY(), p.getZ());
             msg.append(Text.literal("\n - ").formatted(Formatting.GRAY))
                     .append(Text.literal(p.getName().getString()).formatted(Formatting.AQUA))
