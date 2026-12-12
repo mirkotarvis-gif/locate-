@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "locateplus",
+  "version": "${version}",
+  "name": "Locate+",
+  "description": "/locate player, detailed biome info, and /locate without cheats.",
+  "authors": ["mirkotarvis-gif"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.locateplus.LocatePlus"],
+    "modmenu": ["com.locateplus.compat.ModMenuIntegration"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
